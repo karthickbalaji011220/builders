@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vetri Builders</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+ 
+        header{
+            background-color: #040837;
+            padding: 20px;
+           
+        }
+ 
+        nav{
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+           
+        }
+ 
+       .nav-links a{
+        color: white;
+        text-decoration: none;
+       }
+ 
+ 
+       .nav-links{
+        list-style: none;
+        display: flex;
+        gap: 30px;
+       }
+ 
+       a{
+        color: white;
+        text-decoration: none;
+       }
+ 
+       .btn{
+        background-color: orange;
+        /* color: black; */
+        padding: 10px;
+        border-radius: 5px;
+       }
+ 
+       .banner{
+        /* background: url(images/banner.png); */
+        background: url(images/banner.png) center; /* UPDATED */
+        background-size: cover; /* NEW */
+        height: 90vh;
+        display: flex;
+        justify-content: center;
+        /* justify-content: center; */
+        align-items: center;
+        text-align: center;
+       }
+       h1,p{
+        color: white;
+       }
+ 
+       /* .btnn{
+        background-color: orange;
+        padding:10px;
+       
+       } */
+ 
+ 
+       .btnn {
+            background-color: orange;
+            padding: 10px 20px;
+            border-radius: 5px; /* NEW */
+            color: black;
+            transition: 0.3s; /* NEW */
+        }
+ 
+        .btnn:hover {
+            background-color: #ffb84d; /* NEW */
+        }
+       .logoimg{
+        /* width: 50px; */
+        width: 10%;
+       }
+       /* .circlesection{
+        background-image: url(images/back.png);
+        height: 70vh;
+       
+       } */
+ 
+       .circlesection {
+            background-image: url(images/back.png);
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            padding-top: 70px;
+            text-align: center;
+        }
+ 
+ 
+       .circle{
+        width: 100%;
+       }
+       .head{
+        color: black;
+       }
+       .box1{
+        width: 200px;
+        height: 200px;
+        background-color: #040837;
+        border-radius: 50%;
+        text-align: center;
+        display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            /* transition: 0.3s;  */
+       
+       }
+       .circlecontainer{
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+       }
+ 
+ 
+       /* .circlecontainer{
+        display: grid;
+        grid-template-columns: repeat(5,1fr);
+        gap:0px;
+       
+       } */
+.box1:hover{
+    background-color: yellow;
+    /* color: black; */
+ 
+}
+ 
+ p:hover{
+    color: black;
+}
+ 
+.why-choose-us-header {
+    padding: 50px 10%;
+    text-align: center;
+    background-color: white;
+}
+
+.choose-us-flex-container {
+    display: flex;
+    align-items: center; 
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    text-align: left; 
+}
+
+.choose-us-content {
+    flex: 2;
+    padding-right: 30px;
+}
+
+.choose-us-image-container {
+    flex: 1; 
+    text-align: center;
+}
+
+.choose-us-image-container img {
+    width: 100%;
+    max-width: 350px; 
+    height: auto;
+    border-radius: 8px;
+}
+
+.why-choose-us-header h1 {
+    font-size: 2.5em;
+    font-weight: 400;
+    color: #333; 
+    text-align: center; 
+}
+
+.why-choose-us-header h1 span {
+    color: #ffc107; 
+}
+
+.why-choose-us-header p {
+    font-size: 1.2em; 
+    line-height: 1.5;
+    color: #333;
+    max-width: none; 
+    margin: 20px 0;
+    text-align: left;
+}
+
+.features-section {
+    background-color: #f6f6bf; 
+    padding: 50px 10%;
+    display: flex;
+    justify-content: center;
+}
+
+.features-container {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.feature-item {
+    width: 50%;
+    padding: 15px;
+    display: flex;
+    align-items: flex-start;
+    box-sizing: border-box;
+}
+
+
+.feature-icon {
+    width: 70px;
+    height: 70px;
+    margin-right: 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    background-color: #f0f0f0;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.feature-icon img {
+
+    width: 100%; 
+    height: 100%;
+    object-fit: cover; 
+    border-radius: 50%;
+}
+
+.feature-content h3 {
+    margin-top: 0;
+    margin-bottom: 5px;
+    font-size: 1.1em;
+    color: #333;
+}
+
+.feature-content p {
+    margin: 0;
+    font-size: 0.9em;
+    color: #555;
+    color: #555 !important; 
+}
+
+@media (max-width: 900px) {
+    .choose-us-flex-container {
+        flex-direction: column;
+    }
+    .choose-us-content {
+        padding-right: 0;
+        order: 2;
+    }
+    .choose-us-image-container {
+        order: 1;
+        margin-bottom: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .feature-item {
+        width: 100%;
+    }
+}
+* {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    .services-section {
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      background: #fff;
+      color: #333;
+      padding: 40px 12px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .services-content-wrapper {
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .services-title {
+      font-size: 28px;
+      text-align: center;
+      margin: 0 0 14px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .services-title span.yellow {
+      color: #f2b400;
+    }
+
+    .services-title span.dark {
+      color: #111;
+    }
+
+    .services-description {
+      font-size: 18px;
+      text-align: center;
+      color: #555;
+      margin: 12px 0 28px;
+      line-height: 1.6;
+    }
+    /* Custom properties for easy color changes */
+:root {
+    /* Colors for Footer */
+    --bg-dark-blue: #090930; 
+    --text-light: #f1f1f1;    
+    --heading-gold: #ffc107;  
+    --social-instagram: #E4405F; 
+    --social-youtube: #FF0000;   
+    --social-facebook: #1877F2;  
+    
+    /* Colors for Client Reviews */
+    --bg-color-pale-yellow: #fffacd; 
+    --text-color-dark: #333;
+    --review-box-bg: #fff;
+    --star-gold: #ffc107;
+}
+
+/* --- Global Base Styles --- */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    /* The body background is set by the review section */
+}
+
+/* ============================================= */
+/* CLIENT REVIEWS STYLING              */
+/* ============================================= */
+
+.client-reviews-section {
+    background-color: var(--bg-color-pale-yellow); /* Pale Yellow background */
+    padding: 60px 20px 100px 20px; /* Added extra padding bottom to accommodate the review boxes */
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--text-color-dark);
+    margin-bottom: 50px;
+    font-family: 'Times New Roman', serif; 
+}
+
+.reviews-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px; 
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.review-card {
+    width: 300px; 
+    position: relative;
+    border-radius: 10px;
+    overflow: visible; /* Ensure the overlapping box/avatar are visible */
+}
+
+.review-image-container {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+}
+
+/* Specific styling for the middle card's shadow/border effect */
+.reviews-container > .review-card:nth-child(2) .review-image-container {
+    box-shadow: 0 0 0 10px rgba(0, 0, 0, 0.1), 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.review-main-image {
+    width: 100%;
+    height: 400px; 
+    object-fit: cover; 
+    display: block;
+}
+
+.review-box {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    background-color: var(--review-box-bg);
+    border-radius: 20px;
+    padding: 20px 15px;
+    text-align: center;
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.1); 
+    margin-bottom: -40px; 
+}
+
+.review-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--review-box-bg); 
+    position: absolute;
+    top: -30px; 
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2); 
+}
+
+.client-name {
+    margin-top: 35px; 
+    font-weight: bold;
+    font-size: 1.1em;
+    color: var(--text-color-dark);
+    margin-bottom: 5px;
+}
+
+.review-text {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.star-rating {
+    font-size: 1.2em;
+    line-height: 1;
+}
+
+.star-rating .gold {
+    color: var(--star-gold);
+}
+
+
+/* ============================================= */
+/* FOOTER STYLING                  */
+/* ============================================= */
+
+.main-footer {
+    background-color: var(--bg-dark-blue);
+    color: var(--text-light);
+    padding: 60px 20px;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px; 
+    margin: 0 auto;
+    gap: 40px;
+}
+
+.footer-column {
+    flex-grow: 1; 
+    padding: 0 15px;
+}
+
+.footer-branding {
+    max-width: 350px;
+}
+
+.footer-logo {
+    max-width: 150px; 
+    height: auto;
+    margin-bottom: 20px;
+    filter: brightness(1.2); 
+}
+
+.branding-text {
+    font-size: 0.95em;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.social-icons .social-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    margin-right: 10px;
+    font-size: 1.1em;
+    color: var(--text-light); 
+    text-decoration: none;
+}
+
+.social-icons .instagram { background-color: var(--social-instagram); }
+.social-icons .youtube { background-color: var(--social-youtube); }
+.social-icons .facebook { background-color: var(--social-facebook); }
+
+.column-title {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: var(--heading-gold); 
+    margin-bottom: 25px;
+    font-family: 'Times New Roman', serif;
+}
+
+.footer-links ul,
+.footer-contact ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li a {
+    color: var(--text-light);
+    text-decoration: none;
+    display: block;
+    padding: 8px 0;
+    font-size: 0.95em;
+}
+
+.footer-links li a:hover {
+    color: var(--heading-gold);
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 10px 0;
+    font-size: 0.95em;
+    line-height: 1.4;
+}
+
+.contact-item i {
+    color: var(--heading-gold); 
+    margin-right: 15px;
+    font-size: 1.1em;
+    padding-top: 2px;
+}
+
+/* --- Media Queries for Responsiveness --- */
+
+@media (max-width: 1000px) {
+    /* Review Section: Stack cards */
+    .reviews-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    .review-card {
+        width: 80%; 
+        max-width: 350px;
+    }
+}
+
+@media (max-width: 900px) {
+    /* Footer Section: Stack columns */
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .footer-column {
+        width: 100%;
+        max-width: 400px;
+        margin-bottom: 30px;
+        padding: 0;
+    }
+
+    .footer-branding {
+        max-width: 100%;
+    }
+
+    .footer-links ul {
+        text-align: center;
+    }
+
+    .contact-item {
+        justify-content: center;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <!-- <a href="">Logo</a> -->
+<img src="images/logo.jpg" class="logoimg">
+ 
+ 
+            <ul class="nav-links">
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="service.html">Services</a></li>
+                <li><a href="price.html">Plan&Pricing</a></li>
+                <li><a href="project.html">Projects</a></li>
+                <li><a href="form.html"class="btn">Enquiry</a></li>
+            </ul>
+        </nav>
+    </header>
+    <!-- <img src="images/banner.png"> -->
+ 
+ 
+ 
+    <section class="banner">
+ 
+        <div class="bannercontent">
+            <h1>Your dream space, built to perfection.</h1>
+            <p>Ready to bring your project to life? Let's create something extraordinary together.</p>
+        <br>
+        <a href="#" class="btnn">Shop Now</a>
+        </div>
+ 
+    </section>
+ 
+    <section class="circlesection">
+        <!-- <img src="images/back.png" class="circle"> -->
+        <h1 class="head">Vetri Builders</h1>
+<div class="circlecontainer">
+ 
+<div class="box1">
+    <img src="images/Calendered Date.png">
+    <p>Calendered Date</p>
+</div>
+<div class="box1">
+    <!-- <h2>Calendered Date</h2> -->
+    <img src="images/Quality.png">
+    <p>Quality Guaranteed</p>
+</div>
+<div class="box1">
+    <!-- <h2>Calendered Date</h2> -->
+    <img src="images/cost.png">
+    <p>Low Cost</p>
+</div>
+<div class="box1">
+    <!-- <h2>Calendered Date</h2> -->
+    <img src="images/rated.png">
+    <p>Top Rated</p>
+</div>
+<div class="box1">
+    <!-- <h2>Calendered Date</h2> -->
+    <img src="images/budget.png">
+    <p>Budget Friendly</p>
+</div>
+</div>
+    </section>
+        
+<section class="boxsection">
+        <div class="why-choose-us-header">
+            <h1>
+                Why <span>Choose Us</span>
+            </h1>
+            
+            <div class="choose-us-flex-container">
+                
+                <div class="choose-us-content">
+                    <p>
+                        At Nagercoil Builders, we deliver top-quality construction with precision,reliability, and excellence. Our expert team ensures on-time project completion, using premium materials and innovative techniques. With a commitment to safety and customer satisfaction, we bring your vision to life with professionalism** and integrity. Choose us for a hassle-free building experience!
+                    </p>
+                </div>
+                
+                <div class="choose-us-image-container">
+                    <img src="images/bighouse.png" alt="A beautiful house representing our building quality">
+                </div>
+                
+            </div>
+            
+        </div>
+
+        <div class="features-section">
+            <div class="features-container">
+                
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <img src="images/experience.png" alt="Experienced Team Icon">
+                    </div>
+                    <div class="feature-content">
+                        <h3>Experienced Team</h3>
+                        <p>Our experienced team combines expertise, innovation, and dedication to deliver exceptional construction results tailored to your vision.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <img src="images/construction.png" alt="Quality Construction Icon">
+                    </div>
+                    <div class="feature-content">
+                        <h3>Quality Construction</h3>
+                        <p>Delivering excellence through superior craftsmanship, durable materials, and meticulous attention to detail in every project.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <img src="images/customize.png" alt="Customizable Designs Icon">
+                    </div>
+                    <div class="feature-content">
+                        <h3>Customizable Designs</h3>
+                        <p>Experience the freedom of customizable designs tailored to match your unique vision and lifestyle.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <img src="images/transparent.png" alt="Transparent Process Icon">
+                    </div>
+                    <div class="feature-content">
+                        <h3>Transparent Process</h3>
+                        <p>Our transparent process ensures clear communication, no hidden costs, and full visibility at every stage, so you can trust us to deliver exactly what we promise.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <img src="images/timely.png" alt="Timely Completion Icon">
+                    </div>
+                    <div class="feature-content">
+                        <h3>Timely Completion</h3>
+                        <p>We are committed to delivering every project on time, ensuring efficient execution without compromising on quality.</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <img src="images/inhouse.png" alt="In-house Team Icon">
+                    </div>
+                    <div class="feature-content">
+                        <h3>In-house team of experts</h3>
+                        <p>Our in-house team of experts ensures every project is executed with precision, expertise, and dedication.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <section class="services-section">
+    <div class="services-content-wrapper">
+        <h2 class="services-title">
+            <span class="yellow">Services</span> <span class="dark">We Provide</span>
+        </h2>
+        <p class="services-description">
+            We offer a comprehensive range of construction services, including residential and commercial building, renovation, interior design, and project management. Our skilled team ensures high-quality craftsmanship, timely delivery, and cost-effective solutions. From concept to completion, we turn your ideas into reality with excellence and reliability.
+        </p>
+    </div>
+</section>
+<section class="client-reviews-section">
+        <h2 class="section-title">Our Client Reviews</h2>
+
+        <div class="reviews-container">
+
+            <div class="review-card">
+                <div class="review-image-container">
+                    <img src="images/staircase.png" alt="Interior image of a staircase" class="review-main-image">
+                    <div class="review-box">
+                        <img src="images/aron.jpeg" alt="Aaron's avatar" class="review-avatar">
+                        <p class="client-name">Aaron</p>
+                        <p class="review-text">Great Work</p>
+                        <div class="star-rating">
+                            <i class="fas fa-star gold"></i>
+                            <i class="fas fa-star gold"></i>
+                            <i class="fas fa-star gold"></i>
+                            <i class="fas fa-star gold"></i>
+                            <i class="fas fa-star gold"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-image-container">
+                    <img src="images/kitchen.png" alt="Interior image of a modern kitchen" class="review-main-image">
+                    <div class="review-box">
+                        <img src="images/adlina.jpeg" alt="Adelina's avatar" class="review-avatar">
+                        <p class="client-name">Adelina</p>
+                        <p class="review-text">Nice Work</p>
+                        <div class="star-rating">
+                            <i class="fas fa-star gold"></i>
+                            <i class="fas fa-star gold"></i>
+                            <i class="fas fa-star gold"></i>
+                            <i class="fas fa-star gold"></i>
+                            <i class="fas fa-star gold"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card">
+                <div class="review-image-container">
+                    <img src="images/dining.png" alt="Interior image of a dining room" class="review-main-image">
+                    <div class="review-box">
+                        <img src="images/client.jpeg" alt="Client's avatar" class="review-avatar">
+                        <p class="client-name">Client</p>
+                        <p class="review-text">Perfect Work.</p>
+                        <div class="star-rating">
+                            <i class="fas fa-star gold"></i>
+                            <i class="fas fa-star gold"></i>
+                            <i class="fas fa-star gold"></i>
+                            <i class="fas fa-star gold"></i>
+                            <i class="fas fa-star gold"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    
+    <footer class="main-footer">
+        <div class="footer-container">
+
+            <div class="footer-column footer-branding">
+                <img src="images/logo.jpg" alt="Nagercoil Builders Logo" class="footer-logo">
+                <p class="branding-text">
+                    Nagercoil Builders offering a range of services from residential and commercial building to interior design and renovation.
+                </p>
+                <div class="social-icons">
+                <a href="#"><img src="images/instagram.png" alt="Instagram"></a>
+                <a href="#"><img src="images/youtube.png" alt="YouTube"></a>
+                <a href="#"><img src="images/communication.png" alt="Facebook"></a>
+                </div>
+            </div>
+
+            <div class="footer-column footer-links">
+                <h4 class="column-title category-title">Categories</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="price.html">Plans and Pricing</a></li>
+                    <li><a href="project.html">Project</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column footer-contact">
+                <h4 class="column-title contact-title">Contact Us</h4>
+                <ul>
+                    <li class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+91 95997751076, 9443102048</span>
+                    </li>
+                    <li class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>nagercoilbuilders2@gmail.com</span>
+                    </li>
+                    <li class="contact-item">
+                        <i class="fas fa-globe"></i>
+                        <span>www.nagercoilbuilders.com</span>
+                    </li>
+                    <li class="contact-item address">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>4/26A, Adhikalapattinam, Pevoorchatram</span>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+    </footer>
+</body>
+</html>

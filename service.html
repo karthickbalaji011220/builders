@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nagercoil Builders | Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base and Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background-color: #f8f8f8; /* Light grey background for the page */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: #000b3b; /* Dark Blue Header */
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 40px;
+            position: fixed; /* Fixed header */
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+        }
+
+        .logo img {
+            height: 40px; /* Logo size */
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: white;
+            font-size: 14px;
+            font-weight: 400;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #f8c100;
+        }
+
+        .enquiry-btn {
+            background-color: #f8c100; /* Yellow Button */
+            color: #000b3b; /* Dark text for contrast */
+            padding: 6px 14px;
+            font-weight: 500;
+            border-radius: 3px;
+            margin-left: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .enquiry-btn:hover {
+            background-color: #ffd76d; /* Lighter yellow on hover */
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            width: 100%;
+            /* min-height: 400px; Adjusted from image */
+            background-image: url(images/services\ banner.png); /* Placeholder for your main building image */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding-top: 64px; /* Offset for fixed header */
+            position: relative;
+            height: 60vh; /* Adjust height as needed to show the building */
+        }
+
+        /* --- Intro Section (Just below hero) --- */
+        .intro-section {
+            background-color: #fff;
+            padding: 40px 10%;
+            text-align: center;
+        }
+
+        .intro-section p {
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            font-size: 15px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .intro-section h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block; /* To allow pseudo-element under text */
+            padding-bottom: 5px;
+        }
+
+        .intro-section h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            width: 60px; /* Width of the yellow underline */
+            height: 3px;
+            background-color: #f8c100;
+        }
+
+        /* --- Services Grid Section --- */
+        .services-grid-section {
+            padding: 40px 10%;
+            background-color: #f8f8f8; /* Matches page background */
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive columns */
+            gap: 20px;
+            max-width: 1200px; /* Max width for the grid */
+            margin: 0 auto;
+        }
+
+        .service-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            background-color: #fff; /* Fallback for transparency */
+        }
+
+        .service-item img {
+            width: 100%;
+            height: 220px; /* Consistent height for service images */
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .service-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0)); /* Gradient overlay */
+            color: white;
+            padding: 15px;
+            transform: translateY(100%); /* Start hidden */
+            transition: transform 0.4s ease-in-out;
+            min-height: 60px; /* Ensure space for title */
+            display: flex;
+            align-items: flex-end; /* Align title to bottom */
+        }
+
+        .service-overlay h3 {
+            font-size: 1.1em;
+            font-weight: 600;
+            margin: 0;
+            color: #f8c100; /* Yellow title */
+        }
+
+        .service-item:hover img {
+            transform: scale(1.05); /* Zoom effect on image */
+        }
+
+        .service-item:hover .service-overlay {
+            transform: translateY(0); /* Slide up on hover */
+        }
+
+        /* Initial state for overlay text (visible partially at the bottom) */
+        .service-item::before {
+            content: attr(data-title); /* Get title from data attribute */
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0,0,0,0.6); /* Semi-transparent background for initial title */
+            color: #f8c100; /* Yellow title color */
+            padding: 10px 15px;
+            font-size: 1.1em;
+            font-weight: 600;
+            z-index: 1; /* Above image, below full overlay */
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            transform: translateY(0); /* Always visible */
+            transition: transform 0.4s ease-in-out;
+        }
+
+        .service-item:hover::before {
+            transform: translateY(100%); /* Slide down/hide on hover to reveal full overlay */
+        }
+
+
+        /* --- Footer --- */
+        footer {
+            background-color: #000b3b;
+            color: white;
+            padding: 40px 10%;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            margin-bottom: 10px;
+        }
+
+        .footer-left {
+            max-width: 300px;
+        }
+        
+        .footer-left p {
+            font-size: 13px;
+            margin-bottom: 15px;
+            color: #ccc;
+        }
+
+        .social-icons a {
+            margin-right: 15px;
+            display: inline-block;
+        }
+        
+        .social-icons img {
+            width: 20px;
+            height: 20px;
+            vertical-align: middle;
+        }
+
+        .footer-center, .footer-right {
+            min-width: 200px;
+        }
+
+        .footer-center h3,
+        .footer-right h3 {
+            color: #f8c100;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .footer-center ul {
+            list-style: none;
+        }
+
+        .footer-center ul li a {
+            color: white;
+            font-size: 13px;
+            line-height: 2;
+            display: block;
+            transition: color 0.3s;
+        }
+
+        .footer-center ul li a:hover {
+            color: #f8c100;
+        }
+
+        .footer-right p {
+            font-size: 13px;
+            line-height: 2;
+        }
+        
+        .contact-line {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+            color: #ccc; /* Lighter text for contact info */
+        }
+        
+        .contact-icon {
+            color: #f8c100;
+            margin-right: 8px;
+            font-style: normal;
+            font-size: 14px;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 15px 20px;
+            }
+            
+            nav {
+                width: 100%;
+                margin-top: 10px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px 15px;
+            }
+            
+            .enquiry-btn {
+                margin-left: 0;
+                width: 100%; /* Full width button on mobile */
+                text-align: center;
+                margin-top: 10px;
+            }
+
+            .intro-section {
+                padding: 30px 5%;
+            }
+
+            .services-grid-section {
+                padding: 30px 5%;
+            }
+
+            .service-item img {
+                height: 180px; /* Slightly shorter images on mobile */
+            }
+
+            footer {
+                flex-direction: column;
+                padding: 30px 5%;
+                gap: 30px;
+            }
+            
+            .footer-center, .footer-right {
+                min-width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 10px 15px;
+            }
+            nav ul {
+                gap: 8px 10px;
+            }
+            .logo img {
+                height: 35px;
+            }
+            .enquiry-btn {
+                padding: 5px 10px;
+                font-size: 0.9em;
+            }
+            .hero-section {
+                height: 40vh; /* Shorter hero on very small screens */
+            }
+            .intro-section h2 {
+                font-size: 24px;
+            }
+            .intro-section p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="images/logo.jpg" alt="Nagercoil Builders Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="service.html">Services</a></li>
+                <li><a href="price.html">Plan & Pricing</a></li>
+                <li><a href="project.html">Projects</a></li>
+                <li><a href="form.html" class="enquiry-btn">Enquiry</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section --><section class="hero-section">
+            <!-- Background image set in CSS --></section>
+
+        <!-- Intro Text Section --><section class="intro-section">
+            <h2> Services<span> We</span> Provide</h2>
+            <p>We offer a comprehensive range of services, from residential and commercial construction to interior design and renovation. Our expert team ensures every project is executed with precision, quality, and an unwavering commitment to your vision and satisfaction.</p>
+        </section>
+
+        <!-- Services Grid Section --><section class="services-grid-section">
+            <div class="services-grid">
+                <!-- Service Item 1 --><div class="service-item" data-title="Consulting">
+                    <img src="images/consulting.png" alt="Consulting">
+                    <div class="service-overlay">
+                        <h3>Consulting</h3>
+                    </div>
+                </div>
+
+                <!-- Service Item 2 --><div class="service-item" data-title="Estimate">
+                    <img src="images/estimate.png" alt="Estimate">
+                    <div class="service-overlay">
+                        <h3>Estimate</h3>
+                    </div>
+                </div>
+
+                <!-- Service Item 3 --><div class="service-item" data-title="Plan & Design">
+                    <img src="images/plan.jpeg" alt="Plan & Design">
+                    <div class="service-overlay">
+                        <h3>Plan & Design</h3>
+                    </div>
+                </div>
+
+                <!-- Service Item 4 --><div class="service-item" data-title="Construction">
+                    <img src="images/construction.png" alt="Construction">
+                    <div class="service-overlay">
+                        <h3>Construction</h3>
+                    </div>
+                </div>
+
+                <!-- Service Item 5 --><div class="service-item" data-title="Flooring">
+                    <img src="images/floor.png" alt="Flooring">
+                    <div class="service-overlay">
+                        <h3>Flooring</h3>
+                    </div>
+                </div>
+
+                <!-- Service Item 6 --><div class="service-item" data-title="Painting">
+                    <img src="images/paint.png" alt="Painting">
+                    <div class="service-overlay">
+                        <h3>Painting</h3>
+                    </div>
+                </div>
+
+                <!-- Service Item 7 --><div class="service-item" data-title="Interior & Exteriorr">
+                    <img src="images/interior-desigen.png" alt="Interior & Exterior">
+                    <div class="service-overlay">
+                        <h3>Interior & Exterior</h3>
+                    </div>
+                </div>
+
+                <!-- Service Item 8 --><div class="service-item" data-title="Renovation">
+                    <img src="images/renovation.png" alt="Renovation">
+                    <div class="service-overlay">
+                        <h3>Renovation</h3>
+                    </div>
+                </div>
+
+                <!-- Service Item 9 --><div class="service-item" data-title="Custom Build Homes">
+                    <img src="images/Custom.jpeg" alt="Custom Build Homes">
+                    <div class="service-overlay">
+                        <h3>Custom Build Homes</h3>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer --><footer>
+        <div class="footer-left">
+            <div class="footer-logo">
+                <img src="images/logo.jpg" alt="Nagercoil Builders Logo"> <!-- Changed to common footer logo name --></div>
+            <p>Nagercoil Builders offering a range of services from residential and commercial building to interior design and renovation.</p>
+            <div class="social-icons">
+                <a href="#"><img src="images/instagram.png" alt="Instagram"></a>
+                <a href="#"><img src="images/youtube.png" alt="YouTube"></a>
+                <a href="#"><img src="images/communication.png" alt="Facebook"></a>
+            </div>
+        </div>
+
+        <div class="footer-center">
+            <h3>Categories</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="service.html">Services</a></li>
+                <li><a href="price.html">Plan and Pricing</a></li>
+                <li><a href="project.html">Projects</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-right">
+            <h3>Contact Us</h3>
+            <p class="contact-line"><span class="contact-icon">📞</span> +91 9597751076, 9443102048</p>
+            <p class="contact-line"><span class="contact-icon">📧</span> nagercoilbuilders2@gmail.com</p>
+            <p class="contact-line"><span class="contact-icon">🌐</span> www.nagercoilbuilders.com</p>
+            <p class="contact-line"><span class="contact-icon">📍</span> 4/26A Adaikalapattinam, Pavoorchatram.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

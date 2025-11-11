@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vetri Builders | Milestones</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Base and Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* --- Header --- */
+        header {
+            background-color: #000b3b;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 20px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            flex-direction: column; /* Default stack on mobile */
+            align-items: flex-start;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        nav {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px 15px;
+            padding: 0;
+        }
+
+        nav ul li a {
+            color: white;
+            font-size: 14px;
+            font-weight: 400;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        nav ul li a:hover {
+            color: #f8c100;
+        }
+
+        .enquiry-btn {
+            background-color: #f8c100;
+            color: #000b3b;
+            padding: 6px 14px;
+            font-weight: 500;
+            border-radius: 3px;
+            margin-left: 0;
+            margin-top: 10px;
+            width: 100%;
+            text-align: center;
+            display: block;
+            transition: background-color 0.3s;
+        }
+        
+        .enquiry-btn:hover {
+            background-color: #ffd76d;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            width: 100%;
+            /* Placeholder URL for the main house image */
+            background-image: url(images/project\ banner.png); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding-top: 120px;
+            position: relative;
+            height: 40vh;
+            min-height: 250px;
+        }
+
+        /* --- Milestones Section --- */
+        .milestones-section {
+            padding: 30px 15px;
+            background-color: #f8f8f8;
+            text-align: center;
+        }
+
+        .milestones-section h2 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 5px;
+            color: #333;
+        }
+        /* Yellow underline for the title */
+        .milestones-section h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background-color: #f8c100;
+        }
+
+        .milestones-grid {
+            display: grid;
+            /* 3 columns on mobile to match the screenshot */
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 10px; 
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .milestone-item {
+            overflow: hidden;
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .milestone-item img {
+            width: 100%;
+            /* Fixed height for consistent grid look */
+            height: 120px; 
+            object-fit: cover;
+            display: block;
+        }
+
+        /* --- Footer (Horizontal Layout Enforced) --- */
+        footer {
+            background-color: #000b3b;
+            color: #ffffff;
+            padding: 40px 10%;
+            display: flex;
+            flex-direction: row; /* Enforce horizontal layout */
+            justify-content: space-between;
+            flex-wrap: wrap; 
+            gap: 20px 40px; 
+            font-size: 14px;
+        }
+
+        .footer-left {
+            width: 35%; 
+            min-width: 250px;
+            max-width: 350px;
+            text-align: left;
+        }
+
+        .footer-logo img {
+            height: 60px;
+            margin-bottom: 10px;
+        }
+
+        .footer-left p {
+            font-size: 13px;
+            margin-bottom: 20px;
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .social-icons img {
+            width: 25px;
+            height: 25px;
+            vertical-align: middle;
+        }
+
+        .footer-center {
+            width: 20%; 
+            min-width: 150px;
+        }
+
+        .footer-right {
+            width: 30%; 
+            min-width: 200px;
+        }
+
+        .footer-center h3,
+        .footer-right h3 {
+            color: #f8c100;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            text-align: left; 
+        }
+
+        .footer-center ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-center ul li a {
+            color: #ffffff;
+            font-size: 14px;
+            line-height: 2.5;
+            display: block;
+            white-space: nowrap;
+            transition: color 0.3s;
+        }
+
+        .footer-center ul li a:hover {
+            color: #f8c100;
+        }
+
+        .footer-right p {
+            color: #ffffff;
+            font-size: 14px;
+            line-height: 2.5;
+            white-space: nowrap;
+        }
+
+        .contact-line {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0;
+        }
+
+        .contact-icon {
+            color: #f8c100; 
+            margin-right: 10px;
+            font-style: normal;
+            font-size: 16px; 
+            width: 16px; 
+            text-align: center;
+        }
+
+        /* --- Desktop / Larger Screen Adjustments (Min-width overrides) --- */
+        @media (min-width: 768px) {
+            header {
+                flex-direction: row;
+                align-items: center;
+                padding: 12px 40px;
+            }
+
+            nav {
+                width: auto;
+                margin-top: 0;
+            }
+
+            nav ul {
+                flex-wrap: nowrap;
+                justify-content: flex-start;
+                gap: 20px;
+            }
+
+            .enquiry-btn {
+                margin-top: 0;
+                margin-left: 10px;
+                width: auto;
+            }
+
+            .hero-section {
+                padding-top: 64px;
+                height: 60vh;
+            }
+
+            .milestones-section {
+                padding: 40px 10%;
+            }
+
+            .milestones-section h2 {
+                font-size: 28px;
+                margin-bottom: 30px;
+            }
+
+            .milestones-grid {
+                /* On desktop, keep 3-column or use a more flexible auto-fit */
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 20px;
+            }
+
+            .milestone-item img {
+                height: 180px;
+            }
+        }
+        
+        /* Tablet/Small Desktop Breakpoint: Allow wrapping if necessary but maintain columns */
+        @media (max-width: 950px) and (min-width: 600px) {
+            .footer-left {
+                width: 100%; /* Logo/Desc takes full width */
+                max-width: none;
+                text-align: center;
+            }
+            .social-icons {
+                justify-content: center;
+            }
+            .footer-center, .footer-right {
+                width: 45%; /* Categories and Contact share the remaining space */
+                min-width: 250px;
+            }
+            .footer-center h3, .footer-right h3 {
+                text-align: center;
+            }
+            .footer-center ul li a {
+                text-align: center;
+            }
+            .contact-line {
+                justify-content: center;
+            }
+        }
+
+        /* Mobile Breakpoint: Stack all footer sections vertically */
+        @media (max-width: 600px) {
+            footer {
+                flex-direction: column;
+                padding: 30px 5%;
+                gap: 30px;
+                text-align: center;
+            }
+            .footer-left, .footer-center, .footer-right {
+                width: 100%;
+                min-width: 100%;
+                max-width: none;
+            }
+            .footer-left {
+                text-align: center;
+            }
+            .social-icons {
+                justify-content: center;
+            }
+            .footer-center h3, .footer-right h3 {
+                text-align: center;
+            }
+            .footer-center ul li a {
+                text-align: center;
+            }
+            .contact-line {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="images/logo.jpg" alt="Nagercoil Builders Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="service.html">Services</a></li>
+                <li><a href="price.html">Plan & Pricing</a></li>
+                <li><a href="project.html">Projects</a></li>
+                <li><a href="form.html" class="enquiry-btn">Enquiry</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        
+        <section class="hero-section">
+        </section>
+
+        
+        <section class="milestones-section">
+            <h2>Our Projects</h2>
+            <div class="milestones-grid">
+                <div class="milestone-item"><img src="images/Frame 1.png" alt="Milestone 1"></div>
+                <div class="milestone-item"><img src="images/Frame 2.png" alt="Milestone 2"></div>
+                <div class="milestone-item"><img src="images/Frame 3.png" alt="Milestone 3"></div>
+                <div class="milestone-item"><img src="images/Frame 4.png" alt="Milestone 4"></div>
+                <div class="milestone-item"><img src="images/Frame 5.png" alt="Milestone 5"></div>
+                <div class="milestone-item"><img src="images/Frame 6.png" alt="Milestone 6"></div>
+                <div class="milestone-item"><img src="images/Frame 7.png" alt="Milestone 7"></div>
+                <div class="milestone-item"><img src="images/Frame 8.png" alt="Milestone 8"></div>
+                <div class="milestone-item"><img src="images/Frame 9.png" alt="Milestone 9"></div>
+                <div class="milestone-item"><img src="images/Frame 10.png" alt="Milestone 10"></div>
+                <div class="milestone-item"><img src="images/Frame 11.png" alt="Milestone 11"></div>
+                <div class="milestone-item"><img src="images/Frame 12.png" alt="Milestone 12"></div>
+                <div class="milestone-item"><img src="images/Frame 13.png" alt="Milestone 13"></div>
+                <div class="milestone-item"><img src="images/Frame 14.png" alt="Milestone 14"></div>
+                <div class="milestone-item"><img src="images/Frame 15.png" alt="Milestone 15"></div>
+                <div class="milestone-item"><img src="images/Frame 16.png" alt="Milestone 16"></div>
+                <div class="milestone-item"><img src="images/Frame 17.png" alt="Milestone 17"></div>
+                <div class="milestone-item"><img src="images/Frame 18.png" alt="Milestone 18"></div>
+                <div class="milestone-item"><img src="images/Frame 19.png" alt="Milestone 19"></div>
+                <div class="milestone-item"><img src="images/Frame 20.png" alt="Milestone 20"></div>
+                <div class="milestone-item"><img src="images/Frame 21.png" alt="Milestone 21"></div>
+                <div class="milestone-item"><img src="images/Frame 22.png" alt="Milestone 22"></div>
+                <div class="milestone-item"><img src="images/Frame 23.png" alt="Milestone 23"></div>
+                <div class="milestone-item"><img src="images/Frame 24.png" alt="Milestone 24"></div>
+            </div>
+        </section>
+    </main>
+
+    
+    <footer>
+        <div class="footer-left">
+            <div class="footer-logo">
+                <img src="images/logo.jpg" alt="Nagercoil Builders Logo">
+            </div>
+            <p>
+                Nagercoil Builders offering a range of services from residential and commercial building to interior design and renovation.
+            </p>
+            <div class="social-icons">
+                <a href="#"><img src="images/instagram.png" alt="Instagram"></a>
+                <a href="#"><img src="images/youtube.png" alt="YouTube"></a>
+                <a href="#"><img src="images/communication.png" alt="Facebook"></a>
+            </div>
+        </div>
+
+        <div class="footer-center">
+            <h3>Categories</h3>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="service.html">Services</a></li>
+                <li><a href="price.html">Plans and Pricing</a></li>
+                <li><a href="project.html">Projects</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-right">
+            <h3>Contact Us</h3>
+            <p class="contact-line"><span class="contact-icon">📞</span> +91 9597751076, 9443102048</p>
+            <p class="contact-line"><span class="contact-icon">✉️</span> nagercoilbuilders2@gmail.com</p>
+            <p class="contact-line"><span class="contact-icon">🌐</span> www.nagercoilbuilders.com</p>
+            <p class="contact-line"><span class="contact-icon">📍</span> 4/26A Adaikalapattinam, Pavoorchatram.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
